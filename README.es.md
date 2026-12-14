@@ -1,5 +1,7 @@
 **Español** · [English](README.md)
 
+![cozy-dark-themes](assets/banner.png)
+
 # Cozy dark themes
 
 Tres modos oscuros tranquilos y uno claro para tu app web, en un solo archivo CSS.
