@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy dark themes · demo</title>
+<link rel="stylesheet" href="themes.css">
+<script src="theme-switcher.js"></script>
+<script>
+  // demo.html?theme=cafe opens straight in that theme (used for the screenshots).
+  var pick = new URLSearchParams(location.search).get("theme");
+  if (pick) CozyThemes.set(pick);
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; grid-template-columns: 220px 1fr;
+  }
+  aside { background: var(--sidebar); border-right: 1px solid var(--divider); padding: 20px 12px; }
+  .brand { font-weight: 700; padding: 0 10px 16px; }
+  nav a {
+    display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px;
+    color: var(--text); text-decoration: none;
+  }
+  nav a:hover, nav a.on { background: var(--subtle); }
+  .count { color: var(--muted); font-size: 13px; }
+  .count.hot { color: var(--accent); font-weight: 700; }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 18px 10px 6px; }
+
+  main { padding: 28px 40px; overflow: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 26px; }
+  .date { color: var(--muted); margin: 2px 0 22px; }
+
+  .switcher { display: flex; background: var(--subtle); border-radius: 8px; padding: 3px; gap: 2px; }
+  .switcher button {
+    font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0;
+    padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  }
+  .switcher button[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+  .card {
+    background: var(--surface); border: 2px solid var(--border); border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--shadow); overflow: hidden;
+  }
+  .titlebar {
+    background: var(--titlebar); color: var(--titlebar-text);
+    padding: 7px 14px; font-size: 13px; font-weight: 600; border-bottom: 2px solid var(--border);
+  }
+  .body { padding: 16px; }
+  .body p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+  .tag { color: var(--on-tint); padding: 2px 9px; border-radius: 999px; font-size: 13px; }
+
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 6px; cursor: pointer;
+    border: 2px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.alert { background: var(--accent-soft); border-color: var(--accent); }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--divider); }
+  li:first-child { border-top: 0; }
+  li.urgent { background: var(--accent-soft); }
+  li.urgent span:last-child { color: var(--accent); font-weight: 600; }
+  input {
+    width: 100%; font: inherit; color: var(--text); background: var(--subtle);
+    border: 1px solid var(--divider); border-radius: 6px; padding: 8px 10px; margin-top: 4px;
+  }
+  input::placeholder { color: var(--muted); }
+  a.link { color: var(--accent); }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand">My notes</div>
+    <nav>
+      <a href="#">Inbox <span class="count hot">3</span></a>
+      <a href="#" class="on">Today <span class="count">5</span></a>
+      <a href="#">Projects <span class="count">8</span></a>
+      <a href="#">Calendar</a>
+      <div class="label">Areas</div>
+      <a href="#">Clients <span class="count">4</span></a>
+      <a href="#">Content</a>
+      <a href="#">Archive</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Today</h1>
+      <div class="switcher" role="group" aria-label="Theme">
+        <button data-pick="system">System</button>
+        <button data-pick="light">Light</button>
+        <button data-pick="grafito">Grafito</button>
+        <button data-pick="cafe">Café</button>
+        <button data-pick="ciruela">Ciruela</button>
+      </div>
+    </header>
+    <p class="date">Monday · 3 things to finish, 1 waiting on you</p>
+
+    <div class="grid">
+      <section class="card">
+        <div class="titlebar">Weekly review</div>
+        <div class="body">
+          <p>Go through every open project and pick the next step for each one. Twenty minutes is enough if the inbox is already empty.</p>
+          <p class="muted">Last done 6 days ago · <a class="link" href="#">see notes</a></p>
+          <div class="tags">
+            <span class="tag" style="background:var(--tint-yellow)">Planning</span>
+            <span class="tag" style="background:var(--tint-green)">On track</span>
+            <span class="tag" style="background:var(--tint-pink)">Personal</span>
+            <span class="tag" style="background:var(--tint-purple)">Ideas</span>
+            <span class="tag" style="background:var(--tint-blue)">Clients</span>
+          </div>
+          <div class="buttons">
+            <button class="btn primary">Start review</button>
+            <button class="btn">Later</button>
+            <button class="btn alert">1 needs you</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="titlebar">Next up</div>
+        <ul>
+          <li class="urgent"><span>Reply to the new client</span><span>Today</span></li>
+          <li><span>Draft the newsletter</span><span class="muted">Tue</span></li>
+          <li><span>Book the venue</span><span class="muted">Thu</span></li>
+          <li><span>Send invoices</span><span class="muted">Fri</span></li>
+        </ul>
+        <div class="body">
+          <input placeholder="Add a task and press Enter">
+        </div>
+      </section>
+    </div>
+  </main>
+
+<script>
+  var buttons = document.querySelectorAll("[data-pick]");
+  function mark() {
+    var now = CozyThemes.get();
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pick === now)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { CozyThemes.set(b.dataset.pick); mark(); });
+  });
+  mark();
+</script>
+</body>
+</html>

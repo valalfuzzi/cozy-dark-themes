@@ -1,0 +1,112 @@
+/* Cozy dark themes: three calm dark modes plus a light one, as CSS variables.
+   https://github.com/valalfuzzi/cozy-dark-themes · MIT · Valeria Alfuzzi / Nerd Heart
+
+   How it picks a theme (attributes go on <html>):
+     data-theme="light"   always light
+     data-theme="dark"    always dark
+     (no data-theme)      follow the system: light by day, dark at night
+     data-dark="grafito"  soft gray, no hard lines (the default dark, same as leaving it out)
+     data-dark="cafe"     espresso with cream
+     data-dark="ciruela"  deep plum with pink
+
+   Variables (use them in your own CSS):
+     --bg            page background
+     --surface       cards, panels, windows
+     --sidebar       side navigation, a step away from --bg
+     --subtle        hover rows, inputs, code, quiet chips
+     --text          body text
+     --muted         secondary text: dates, hints, labels
+     --border        card and input borders
+     --divider       thin separators between rows
+     --shadow        hard offset shadow color (transparent in grafito)
+     --accent        the one color that means "needs you": links, badges, alerts
+     --accent-soft   background for an alert row
+     --titlebar      header strip of a card or window
+     --titlebar-text text on --titlebar
+     --tint-yellow, --tint-green, --tint-pink, --tint-purple, --tint-blue
+                     tag and highlight backgrounds
+     --on-tint       text on any --tint-*
+     --icon-filter   CSS filter for black line icons, so they show up on dark backgrounds
+
+   Each dark theme is written twice on purpose: once inside the media query (system mode)
+   and once for data-theme="dark". Change both, or run tools/contrast.py, which checks they match. */
+
+/* light */
+:root {
+  color-scheme: light;
+  --bg: #F4F1EA; --surface: #FFFFFF; --sidebar: #EFEBE2; --subtle: #EDE8DC;
+  --text: #14110F; --muted: #6B665E;
+  --border: #14110F; --divider: rgba(20,17,15,.22); --shadow: #14110F;
+  --accent: #B8634A; --accent-soft: #FFF6F2;
+  --titlebar: #C8D9C0; --titlebar-text: #14110F;
+  --tint-yellow: #F4E1A1; --tint-green: #B8E6B8; --tint-pink: #F7C6D2; --tint-purple: #D8C8F0; --tint-blue: #CFE4F2;
+  --on-tint: #14110F; --icon-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* grafito */
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191919; --surface: #202020; --sidebar: #1D1D1D; --subtle: #2C2C2C;
+    --text: #E6E6E6; --muted: #9B9B9B;
+    --border: rgba(255,255,255,.13); --divider: rgba(255,255,255,.1); --shadow: transparent;
+    --accent: #E07A6A; --accent-soft: #2B2120;
+    --titlebar: #262626; --titlebar-text: #BDBDBD;
+    --tint-yellow: #3F3A2A; --tint-green: #283F2F; --tint-pink: #4A2C35; --tint-purple: #352E47; --tint-blue: #24364A;
+    --on-tint: #EDEDED; --icon-filter: invert(.88);
+  }
+  /* cafe */
+  :root:not([data-theme="light"])[data-dark="cafe"] {
+    --bg: #1D1510; --surface: #2A1F18; --sidebar: #231A14; --subtle: #3A2B21;
+    --text: #F4EAD5; --muted: #BBA891;
+    --border: rgba(244,234,213,.24); --divider: rgba(244,234,213,.17); --shadow: #0D0806;
+    --accent: #E28B66; --accent-soft: #3A221B;
+    --titlebar: #4A3527; --titlebar-text: #F4EAD5;
+    --tint-yellow: #F4E1A1; --tint-green: #B8E6B8; --tint-pink: #F7C6D2; --tint-purple: #D8C8F0; --tint-blue: #CFE4F2;
+    --on-tint: #1D1510; --icon-filter: invert(.88) sepia(.25);
+  }
+  /* ciruela */
+  :root:not([data-theme="light"])[data-dark="ciruela"] {
+    --bg: #1E161E; --surface: #281D28; --sidebar: #221922; --subtle: #352735;
+    --text: #F6E9F2; --muted: #B9A3B7;
+    --border: rgba(246,233,242,.25); --divider: rgba(246,233,242,.18); --shadow: #120C12;
+    --accent: #F08A7A; --accent-soft: #3A2028;
+    --titlebar: #3A2A3A; --titlebar-text: #F6E9F2;
+    --tint-yellow: #F7C6D2; --tint-green: #CDE8C9; --tint-pink: #F7C6D2; --tint-purple: #D8C8F0; --tint-blue: #CFE4F2;
+    --on-tint: #1E161E; --icon-filter: invert(.9);
+  }
+}
+
+/* grafito */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #191919; --surface: #202020; --sidebar: #1D1D1D; --subtle: #2C2C2C;
+    --text: #E6E6E6; --muted: #9B9B9B;
+    --border: rgba(255,255,255,.13); --divider: rgba(255,255,255,.1); --shadow: transparent;
+    --accent: #E07A6A; --accent-soft: #2B2120;
+    --titlebar: #262626; --titlebar-text: #BDBDBD;
+    --tint-yellow: #3F3A2A; --tint-green: #283F2F; --tint-pink: #4A2C35; --tint-purple: #352E47; --tint-blue: #24364A;
+    --on-tint: #EDEDED; --icon-filter: invert(.88);
+}
+/* cafe */
+:root[data-theme="dark"][data-dark="cafe"] {
+    --bg: #1D1510; --surface: #2A1F18; --sidebar: #231A14; --subtle: #3A2B21;
+    --text: #F4EAD5; --muted: #BBA891;
+    --border: rgba(244,234,213,.24); --divider: rgba(244,234,213,.17); --shadow: #0D0806;
+    --accent: #E28B66; --accent-soft: #3A221B;
+    --titlebar: #4A3527; --titlebar-text: #F4EAD5;
+    --tint-yellow: #F4E1A1; --tint-green: #B8E6B8; --tint-pink: #F7C6D2; --tint-purple: #D8C8F0; --tint-blue: #CFE4F2;
+    --on-tint: #1D1510; --icon-filter: invert(.88) sepia(.25);
+}
+/* ciruela */
+:root[data-theme="dark"][data-dark="ciruela"] {
+    --bg: #1E161E; --surface: #281D28; --sidebar: #221922; --subtle: #352735;
+    --text: #F6E9F2; --muted: #B9A3B7;
+    --border: rgba(246,233,242,.25); --divider: rgba(246,233,242,.18); --shadow: #120C12;
+    --accent: #F08A7A; --accent-soft: #3A2028;
+    --titlebar: #3A2A3A; --titlebar-text: #F6E9F2;
+    --tint-yellow: #F7C6D2; --tint-green: #CDE8C9; --tint-pink: #F7C6D2; --tint-purple: #D8C8F0; --tint-blue: #CFE4F2;
+    --on-tint: #1E161E; --icon-filter: invert(.9);
+}
+
+img.icon { filter: var(--icon-filter); }
