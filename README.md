@@ -1,6 +1,6 @@
 [Español](README.es.md) · **English**
 
-![cozy-dark-themes](assets/banner-en.png)
+![cozy-dark-themes](assets/banner-en.gif)
 
 # Cozy dark themes
 
