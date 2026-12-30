@@ -33,6 +33,30 @@ Want a theme menu that remembers the choice? Add `theme-switcher.js` in `<head>`
 
 ![The same app screen in Light, Grafito, Café and Ciruela](assets/example.png)
 
+## Two Mac-style looks
+
+Want something softer than the classic borders? Add `looks.css` after `themes.css`, and `theme-switcher.js` in `<head>`:
+
+- **Glass**: see-through panels floating over soft color.
+- **Warm**: cream paper, terracotta and a serif for titles.
+
+Both work with every theme and with following the system. Call `CozyThemes.setLook("glass")` (or `"warm"`, or `"classic"` to go back). It remembers the choice.
+
+![Glass and Warm, in light and dark](assets/looks.png)
+
+| Look | Mode | Background | Card | Text | Accent |
+| --- | --- | --- | --- | --- | --- |
+| Glass | Light | `#F2F3F8` | `#FFFFFF` | `#1D1D1F` | `#0A6FE8` |
+| Glass | Grafito | `#15161C` | `#2A2B32` | `#F5F5F7` | `#4DA3FF` |
+| Glass | Café | `#1A120D` | `#30231B` | `#F4EAD5` | `#E2A06B` |
+| Glass | Ciruela | `#1A121A` | `#302230` | `#F6E9F2` | `#F2A9BF` |
+| Warm | Light | `#FAF7F1` | `#FFFFFF` | `#1F1A16` | `#A9543B` |
+| Warm | Grafito | `#1E1A17` | `#2D2723` | `#F6EFE4` | `#E28B66` |
+| Warm | Café | `#1D1510` | `#2C2019` | `#F4EAD5` | `#E2A06B` |
+| Warm | Ciruela | `#1E161E` | `#2C202C` | `#F6E9F2` | `#F2A9BF` |
+
+To keep it fluid, animate only `transform` and `opacity`, and use `--blur` only on things that float. An independent project, not affiliated with Apple.
+
 ## Colors
 
 | Variable | Light | Grafito | Café | Ciruela |
@@ -50,7 +74,8 @@ Every theme passes WCAG contrast: body text is at least 4.5:1 on its backgrounds
 ## What's inside
 
 - `themes.css`: all four themes as CSS variables.
-- `theme-switcher.js`: optional, under 50 lines. Sets the attributes and remembers the choice.
+- `looks.css`: optional. The Glass and Warm looks.
+- `theme-switcher.js`: a small helper, needed for the looks. Sets the attributes and remembers the choice.
 - `demo.html`: a small app screen with a theme switcher.
 - `tools/contrast.py` and `tests/`: the contrast check. Run the tests with `python3 -m unittest discover -s tests`.
 

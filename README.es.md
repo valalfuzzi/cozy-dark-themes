@@ -33,6 +33,30 @@ También trae un tema **claro**, y la página puede seguir al sistema: claro de 
 
 ![La misma pantalla de una app en Claro, Grafito, Café y Ciruela](assets/example.png)
 
+## Dos looks estilo Mac
+
+¿Quieres algo más suave que los bordes clásicos? Agrega `looks.css` después de `themes.css`, y `theme-switcher.js` en el `<head>`:
+
+- **Glass** (vidrio): paneles transparentes que flotan sobre un color suave.
+- **Warm** (cálido): papel crema, terracota y una letra con serifa en los títulos.
+
+Los dos funcionan con todos los temas y siguiendo al sistema. Llama `CozyThemes.setLook("glass")` (o `"warm"`, o `"classic"` para volver). Recuerda la elección.
+
+![Glass y Warm, en claro y oscuro](assets/looks.png)
+
+| Look | Modo | Fondo | Tarjeta | Texto | Acento |
+| --- | --- | --- | --- | --- | --- |
+| Glass | Claro | `#F2F3F8` | `#FFFFFF` | `#1D1D1F` | `#0A6FE8` |
+| Glass | Grafito | `#15161C` | `#2A2B32` | `#F5F5F7` | `#4DA3FF` |
+| Glass | Café | `#1A120D` | `#30231B` | `#F4EAD5` | `#E2A06B` |
+| Glass | Ciruela | `#1A121A` | `#302230` | `#F6E9F2` | `#F2A9BF` |
+| Warm | Claro | `#FAF7F1` | `#FFFFFF` | `#1F1A16` | `#A9543B` |
+| Warm | Grafito | `#1E1A17` | `#2D2723` | `#F6EFE4` | `#E28B66` |
+| Warm | Café | `#1D1510` | `#2C2019` | `#F4EAD5` | `#E2A06B` |
+| Warm | Ciruela | `#1E161E` | `#2C202C` | `#F6E9F2` | `#F2A9BF` |
+
+Para que se sienta fluido, anima solo `transform` y `opacity`, y usa `--blur` solo en lo que flota. Es un proyecto independiente, sin relación con Apple.
+
 ## Colores
 
 | Variable | Claro | Grafito | Café | Ciruela |
@@ -50,7 +74,8 @@ Todos los temas pasan el contraste de WCAG: el texto normal tiene al menos 4,5:1
 ## Qué hay adentro
 
 - `themes.css`: los cuatro temas como variables de CSS.
-- `theme-switcher.js`: opcional, menos de 50 líneas. Pone los atributos y recuerda la elección.
+- `looks.css`: opcional. Los looks Glass y Warm.
+- `theme-switcher.js`: un ayudante pequeño, necesario para los looks. Pone los atributos y recuerda la elección.
 - `demo.html`: una pantalla de app pequeña con selector de tema.
 - `tools/contrast.py` y `tests/`: la revisión de contraste. Las pruebas se corren con `python3 -m unittest discover -s tests`.
 
