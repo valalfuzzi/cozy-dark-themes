@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cozy dark themes · demo</title>
 <link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="looks.css">
 <script src="theme-switcher.js"></script>
 <script>
   // demo.html?theme=cafe opens straight in that theme (used for the screenshots).
   var pick = new URLSearchParams(location.search).get("theme");
   if (pick) CozyThemes.set(pick);
+  var look = new URLSearchParams(location.search).get("look");
+  if (look) CozyThemes.setLook(look);
 </script>
 <style>
   * { box-sizing: border-box; }
@@ -77,6 +80,21 @@
   }
   input::placeholder { color: var(--muted); }
   a.link { color: var(--accent); }
+
+  /* what looks.css adds */
+  body { background: var(--canvas); font-family: var(--font); }
+  h1 { font-family: var(--font-title); }
+  .card { background: var(--panel); box-shadow: var(--shadow-card); border-radius: var(--radius-card); }
+  :root[data-look] .card, :root[data-look] .titlebar { border-width: 1px; }
+  :root[data-look] .titlebar { background: transparent; padding: 11px 16px; }
+  :root[data-look="warm"] h1 { font-weight: 400; font-size: 36px; }
+  :root[data-look="glass"] aside { background: var(--panel); margin: 10px 0 10px 10px; border: 1px solid var(--border); border-radius: 20px; }
+  :root[data-look] .btn { border-width: 1px; border-radius: var(--radius); box-shadow: none; }
+  :root[data-look] .btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .btn { transition: transform .3s var(--ease); }
+  :root[data-look] .btn:active { transform: scale(.975); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -97,12 +115,19 @@
   <main>
     <header>
       <h1>Today</h1>
+      <div class="controls">
+      <div class="switcher" role="group" aria-label="Look">
+        <button data-look-pick="classic">Classic</button>
+        <button data-look-pick="glass">Glass</button>
+        <button data-look-pick="warm">Warm</button>
+      </div>
       <div class="switcher" role="group" aria-label="Theme">
         <button data-pick="system">System</button>
         <button data-pick="light">Light</button>
         <button data-pick="grafito">Grafito</button>
         <button data-pick="cafe">Café</button>
         <button data-pick="ciruela">Ciruela</button>
+      </div>
       </div>
     </header>
     <p class="date">Monday · 3 things to finish, 1 waiting on you</p>
@@ -153,6 +178,14 @@
     b.addEventListener("click", function () { CozyThemes.set(b.dataset.pick); mark(); });
   });
   mark();
+  var looks = document.querySelectorAll("[data-look-pick]");
+  function markLook() {
+    looks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lookPick === CozyThemes.getLook())); });
+  }
+  looks.forEach(function (b) {
+    b.addEventListener("click", function () { CozyThemes.setLook(b.dataset.lookPick); markLook(); });
+  });
+  markLook();
 </script>
 </body>
 </html>

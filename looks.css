@@ -1,0 +1,90 @@
+/* Two Mac-style looks for themes.css: Glass and Warm. Load it after themes.css, with theme-switcher.js.
+   https://github.com/valalfuzzi/cozy-dark-themes · MIT · Valeria Alfuzzi / Nerd Heart
+   An independent project, not affiliated with Apple.
+
+   data-look="glass"   see-through panels floating over soft color
+   data-look="warm"    cream paper, terracotta and a serif for titles
+   (no data-look)      the classic look of themes.css
+
+   theme-switcher.js also sets data-mode="light|grafito|cafe|ciruela", so each color is written once.
+
+   Extra variables, on top of the ones in themes.css:
+     --canvas      page background, with the soft gradients in Glass
+     --panel       cards and sidebar (translucent in Glass)
+     --floating    menus and side panels; pair it with --blur
+     --blur        backdrop-filter for what floats, "none" in Warm
+     --on-accent   text on --accent
+     --radius, --radius-card, --shadow-card, --shadow-float
+     --font, --font-title
+     --ease        for transitions. Move only transform and opacity: that is what keeps it fluid */
+
+:root { --canvas: var(--bg); --panel: var(--surface); --floating: var(--surface); --blur: none; --on-accent: var(--bg);
+  --radius: 6px; --radius-card: 8px; --shadow-card: 4px 4px 0 var(--shadow); --shadow-float: 4px 4px 0 var(--shadow);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-title: var(--font); --ease: cubic-bezier(.32,.72,0,1); }
+:root[data-look] { --shadow: transparent; --radius: 9px; --radius-card: 14px;
+  --shadow-card: 0 0 0 .5px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.07); --shadow-float: 0 0 0 .5px rgba(0,0,0,.12), 0 18px 60px rgba(0,0,0,.28);
+  --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+:root[data-look="glass"] { --radius-card: 20px; --radius: 11px; --blur: blur(18px) saturate(1.5); }
+:root[data-look="warm"] { --font-title: "Instrument Serif", "New York", Georgia, serif; }
+
+:root[data-look="glass"][data-mode="light"] {
+  --bg: #F2F3F8; --surface: #FFFFFF; --sidebar: #F8F9FC; --subtle: #E8E9EF; --text: #1D1D1F; --muted: #6E6E73;
+  --border: rgba(0,0,0,.1); --divider: rgba(0,0,0,.1); --accent: #0A6FE8; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #0A6FE8 12%, #FFFFFF);
+  --titlebar: #FFFFFF; --titlebar-text: #1D1D1F;
+  --panel: rgba(255,255,255,.66); --floating: rgba(250,250,252,.78);
+  --canvas: radial-gradient(70vw 60vh at 8% 0%, #CFE3FF, transparent 70%), radial-gradient(60vw 60vh at 100% 12%, #F3D9F2, transparent 70%), radial-gradient(70vw 60vh at 60% 110%, #D5F0E4, transparent 70%), #F2F3F8;
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="glass"][data-mode="grafito"] {
+  --bg: #15161C; --surface: #2A2B32; --sidebar: #202128; --subtle: #34353D; --text: #F5F5F7; --muted: #A1A1A6;
+  --border: rgba(255,255,255,.12); --divider: rgba(255,255,255,.12); --accent: #4DA3FF; --on-accent: #0B1420; --accent-soft: color-mix(in srgb, #4DA3FF 12%, #2A2B32);
+  --titlebar: #2A2B32; --titlebar-text: #F5F5F7;
+  --panel: rgba(44,45,54,.62); --floating: rgba(42,42,46,.74);
+  --canvas: radial-gradient(70vw 60vh at 8% 0%, #1D3557, transparent 70%), radial-gradient(60vw 60vh at 100% 12%, #46294F, transparent 70%), radial-gradient(70vw 60vh at 60% 110%, #17413A, transparent 70%), #15161C;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="glass"][data-mode="cafe"] {
+  --bg: #1A120D; --surface: #30231B; --sidebar: #281C15; --subtle: #3A2B21; --text: #F4EAD5; --muted: #C4B29B;
+  --border: rgba(244,234,213,.14); --divider: rgba(244,234,213,.14); --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #30231B);
+  --titlebar: #30231B; --titlebar-text: #F4EAD5;
+  --panel: rgba(62,45,34,.6); --floating: rgba(48,35,27,.78);
+  --canvas: radial-gradient(70vw 60vh at 8% 0%, #5A3A22, transparent 70%), radial-gradient(60vw 60vh at 100% 12%, #4A2A2A, transparent 70%), radial-gradient(70vw 60vh at 60% 110%, #3B3A20, transparent 70%), #1A120D;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="glass"][data-mode="ciruela"] {
+  --bg: #1A121A; --surface: #302230; --sidebar: #281B28; --subtle: #3A2A3A; --text: #F6E9F2; --muted: #C2AEC0;
+  --border: rgba(246,233,242,.14); --divider: rgba(246,233,242,.14); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #302230);
+  --titlebar: #302230; --titlebar-text: #F6E9F2;
+  --panel: rgba(62,44,62,.6); --floating: rgba(48,34,48,.78);
+  --canvas: radial-gradient(70vw 60vh at 8% 0%, #4A2C5C, transparent 70%), radial-gradient(60vw 60vh at 100% 12%, #5E2C45, transparent 70%), radial-gradient(70vw 60vh at 60% 110%, #2E3158, transparent 70%), #1A121A;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="warm"][data-mode="light"] {
+  --bg: #FAF7F1; --surface: #FFFFFF; --sidebar: #F2EDE3; --subtle: #EFE9DD; --text: #1F1A16; --muted: #756C61;
+  --border: rgba(80,55,25,.14); --divider: rgba(80,55,25,.14); --accent: #A9543B; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #A9543B 12%, #FFFFFF);
+  --titlebar: #FFFFFF; --titlebar-text: #1F1A16;
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="warm"][data-mode="grafito"] {
+  --bg: #1E1A17; --surface: #2D2723; --sidebar: #25201C; --subtle: #3A332D; --text: #F6EFE4; --muted: #B5A999;
+  --border: rgba(255,235,205,.12); --divider: rgba(255,235,205,.12); --accent: #E28B66; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E28B66 12%, #2D2723);
+  --titlebar: #2D2723; --titlebar-text: #F6EFE4;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="warm"][data-mode="cafe"] {
+  --bg: #1D1510; --surface: #2C2019; --sidebar: #241A14; --subtle: #3A2B21; --text: #F4EAD5; --muted: #BBA891;
+  --border: rgba(244,234,213,.13); --divider: rgba(244,234,213,.13); --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #2C2019);
+  --titlebar: #2C2019; --titlebar-text: #F4EAD5;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="warm"][data-mode="ciruela"] {
+  --bg: #1E161E; --surface: #2C202C; --sidebar: #241A24; --subtle: #3A2A3A; --text: #F6E9F2; --muted: #B9A3B7;
+  --border: rgba(246,233,242,.13); --divider: rgba(246,233,242,.13); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #2C202C);
+  --titlebar: #2C202C; --titlebar-text: #F6E9F2;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-look="glass"] { --blur: none; }
+  :root[data-look="glass"][data-mode] { --panel: var(--surface); --floating: var(--surface); --canvas: var(--bg); }
+}
