@@ -1,8 +1,8 @@
 [Español](README.es.md) · **English**
 
-![cozy-dark-themes](assets/banner-en.gif)
+![Easy on the Eyes](assets/banner-en.gif)
 
-# Cozy dark themes
+# Easy on the Eyes
 
 Three calm dark modes and a light one for your web app, in one CSS file.
 
