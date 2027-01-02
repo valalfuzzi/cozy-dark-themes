@@ -1,9 +1,13 @@
-/* Two Mac-style looks for themes.css: Glass and Warm. Load it after themes.css, with theme-switcher.js.
+/* Six looks for themes.css: Glass, Warm, Calm, Islands, Sheet and Windows. Load it after themes.css, with theme-switcher.js.
    https://github.com/valalfuzzi/easy-on-the-eyes · MIT · Valeria Alfuzzi / Nerd Heart
    An independent project, not affiliated with Apple.
 
    data-look="glass"   see-through panels floating over soft color
    data-look="warm"    cream paper, terracotta and a serif for titles
+   data-look="calm"    no lines around anything, bigger letters, a quiet sidebar
+   data-look="islands" round panels floating on a soft gradient
+   data-look="sheet"   one page, no boxes: thin lines and space do the work
+   data-look="windows" old desktop windows: ink borders, hard shadows, pixel titles
    (no data-look)      the classic look of themes.css
 
    theme-switcher.js also sets data-mode="light|grafito|cafe|ciruela", so each color is written once.
@@ -16,16 +20,23 @@
      --on-accent   text on --accent
      --radius, --radius-card, --shadow-card, --shadow-float
      --font, --font-title
+     --font-size   body size: Calm, Islands and Sheet are a little bigger
+     --line        border width of cards and buttons
      --ease        for transitions. Move only transform and opacity: that is what keeps it fluid */
 
 :root { --canvas: var(--bg); --panel: var(--surface); --floating: var(--surface); --blur: none; --on-accent: var(--bg);
   --radius: 6px; --radius-card: 8px; --shadow-card: 4px 4px 0 var(--shadow); --shadow-float: 4px 4px 0 var(--shadow);
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-title: var(--font); --ease: cubic-bezier(.32,.72,0,1); }
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-title: var(--font); --font-size: 15px; --line: 2px; --ease: cubic-bezier(.32,.72,0,1); }
 :root[data-look] { --shadow: transparent; --radius: 9px; --radius-card: 14px;
   --shadow-card: 0 0 0 .5px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.07); --shadow-float: 0 0 0 .5px rgba(0,0,0,.12), 0 18px 60px rgba(0,0,0,.28);
-  --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; --line: 1px; }
 :root[data-look="glass"] { --radius-card: 20px; --radius: 11px; --blur: blur(18px) saturate(1.5); }
 :root[data-look="warm"] { --font-title: "Instrument Serif", "New York", Georgia, serif; }
+:root[data-look="calm"] { --font-size: 16px; --radius-card: 12px; --shadow-card: none; }
+:root[data-look="islands"] { --font-size: 16px; --radius: 99px; --radius-card: 24px; --shadow-card: 0 10px 30px rgba(0,0,0,.16); }
+:root[data-look="sheet"] { --font-size: 16px; --radius: 6px; --radius-card: 0; --shadow-card: none; --shadow-float: 0 0 0 1px var(--border), 0 12px 32px rgba(0,0,0,.2); }
+:root[data-look="windows"] { --radius: 0; --radius-card: 0; --line: 2px; --shadow-card: 6px 6px 0 var(--shadow); --shadow-float: 6px 6px 0 var(--shadow);
+  --font: "Space Mono", ui-monospace, Menlo, Consolas, monospace; --font-title: "VT323", "Space Mono", ui-monospace, Menlo, monospace; }
 
 :root[data-look="glass"][data-mode="light"] {
   --bg: #F2F3F8; --surface: #FFFFFF; --sidebar: #F8F9FC; --subtle: #E8E9EF; --text: #1D1D1F; --muted: #6E6E73;
@@ -81,6 +92,107 @@
   --bg: #1E161E; --surface: #2C202C; --sidebar: #241A24; --subtle: #3A2A3A; --text: #F6E9F2; --muted: #B9A3B7;
   --border: rgba(246,233,242,.13); --divider: rgba(246,233,242,.13); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #2C202C);
   --titlebar: #2C202C; --titlebar-text: #F6E9F2;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+
+:root[data-look="calm"][data-mode="light"] {
+  --bg: #FFFFFF; --surface: #F4F4F7; --sidebar: #F0F0F4; --subtle: #E6E6EB; --text: #1D1D1F; --muted: #6E6E73;
+  --border: rgba(0,0,0,0); --divider: rgba(0,0,0,.08); --accent: #0A6FE8; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #0A6FE8 12%, #F4F4F7);
+  --titlebar: #F4F4F7; --titlebar-text: #1D1D1F;
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="calm"][data-mode="grafito"] {
+  --bg: #1C1C1F; --surface: #2A2A2F; --sidebar: #242428; --subtle: #36363C; --text: #F5F5F7; --muted: #A1A1A6;
+  --border: rgba(255,255,255,0); --divider: rgba(255,255,255,.08); --accent: #4DA3FF; --on-accent: #0B1420; --accent-soft: color-mix(in srgb, #4DA3FF 12%, #2A2A2F);
+  --titlebar: #2A2A2F; --titlebar-text: #F5F5F7;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="calm"][data-mode="cafe"] {
+  --bg: #1D1510; --surface: #2E2119; --sidebar: #2A1C14; --subtle: #3D2C21; --text: #F4EAD5; --muted: #C4B29B;
+  --border: rgba(244,234,213,0); --divider: rgba(244,234,213,.08); --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #2E2119);
+  --titlebar: #2E2119; --titlebar-text: #F4EAD5;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="calm"][data-mode="ciruela"] {
+  --bg: #1E161E; --surface: #2F222F; --sidebar: #2B1C2B; --subtle: #3F2E3F; --text: #F6E9F2; --muted: #C2AEC0;
+  --border: rgba(246,233,242,0); --divider: rgba(246,233,242,.08); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #2F222F);
+  --titlebar: #2F222F; --titlebar-text: #F6E9F2;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="islands"][data-mode="light"] {
+  --bg: #E4DDF4; --surface: #FFFFFF; --sidebar: #FFFFFF; --subtle: #EDEEF4; --text: #1D1D1F; --muted: #63636A;
+  --border: rgba(0,0,0,.08); --divider: rgba(0,0,0,.08); --accent: #0A6FE8; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #0A6FE8 12%, #FFFFFF);
+  --titlebar: #FFFFFF; --titlebar-text: #1D1D1F;
+  --canvas: linear-gradient(135deg, #CFE0FB, #EBD6EE);
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="islands"][data-mode="grafito"] {
+  --bg: #2F3A5E; --surface: #1F2026; --sidebar: #1F2026; --subtle: #33353E; --text: #F5F5F7; --muted: #A1A1A6;
+  --border: rgba(255,255,255,.08); --divider: rgba(255,255,255,.08); --accent: #4DA3FF; --on-accent: #0B1420; --accent-soft: color-mix(in srgb, #4DA3FF 12%, #1F2026);
+  --titlebar: #1F2026; --titlebar-text: #F5F5F7;
+  --canvas: linear-gradient(135deg, #2A4368, #43336A);
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="islands"][data-mode="cafe"] {
+  --bg: #4A2F25; --surface: #271B14; --sidebar: #271B14; --subtle: #43301F; --text: #F4EAD5; --muted: #C4B29B;
+  --border: rgba(244,234,213,.08); --divider: rgba(244,234,213,.08); --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #271B14);
+  --titlebar: #271B14; --titlebar-text: #F4EAD5;
+  --canvas: linear-gradient(135deg, #5E3D26, #3E2424);
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="islands"][data-mode="ciruela"] {
+  --bg: #573558; --surface: #2C1F2D; --sidebar: #2C1F2D; --subtle: #4A344B; --text: #F6E9F2; --muted: #C2AEC0;
+  --border: rgba(246,233,242,.08); --divider: rgba(246,233,242,.08); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #2C1F2D);
+  --titlebar: #2C1F2D; --titlebar-text: #F6E9F2;
+  --canvas: linear-gradient(135deg, #67405F, #472A5E);
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="sheet"][data-mode="light"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --sidebar: #F7F6F3; --subtle: #EFEEEA; --text: #1D1D1F; --muted: #6E6E73;
+  --border: rgba(0,0,0,.12); --divider: rgba(0,0,0,.1); --accent: #0A6FE8; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #0A6FE8 12%, #FFFFFF);
+  --titlebar: #FFFFFF; --titlebar-text: #1D1D1F;
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="sheet"][data-mode="grafito"] {
+  --bg: #202020; --surface: #202020; --sidebar: #191919; --subtle: #2F2F2F; --text: #F5F5F7; --muted: #A1A1A6;
+  --border: rgba(255,255,255,.12); --divider: rgba(255,255,255,.1); --accent: #4DA3FF; --on-accent: #0B1420; --accent-soft: color-mix(in srgb, #4DA3FF 12%, #202020);
+  --titlebar: #202020; --titlebar-text: #F5F5F7;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="sheet"][data-mode="cafe"] {
+  --bg: #211813; --surface: #211813; --sidebar: #19110D; --subtle: #33251C; --text: #F4EAD5; --muted: #C4B29B;
+  --border: rgba(244,234,213,.12); --divider: rgba(244,234,213,.1); --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #211813);
+  --titlebar: #211813; --titlebar-text: #F4EAD5;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="sheet"][data-mode="ciruela"] {
+  --bg: #241A24; --surface: #241A24; --sidebar: #1B131B; --subtle: #362836; --text: #F6E9F2; --muted: #C2AEC0;
+  --border: rgba(246,233,242,.12); --divider: rgba(246,233,242,.1); --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #241A24);
+  --titlebar: #241A24; --titlebar-text: #F6E9F2;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="windows"][data-mode="light"] {
+  --bg: #E4DED0; --surface: #FFFDF9; --sidebar: #FFFDF9; --subtle: #F3E3DA; --text: #1D1D1F; --muted: #63636A;
+  --border: #1D1D1F; --divider: rgba(0,0,0,.22); --shadow: #A9543B; --accent: #A9543B; --on-accent: #FFFFFF; --accent-soft: color-mix(in srgb, #A9543B 12%, #FFFDF9);
+  --titlebar: #F3E3DA; --titlebar-text: #1D1D1F;
+  --tint-yellow: #FFF1C9; --tint-green: #D9F3DF; --tint-pink: #FFE0E6; --tint-purple: #EAE3FB; --tint-blue: #DDEEFC; --on-tint: #1D1D1F;
+}
+:root[data-look="windows"][data-mode="grafito"] {
+  --bg: #121317; --surface: #1E1F25; --sidebar: #1E1F25; --subtle: #31333D; --text: #F5F5F7; --muted: #A1A1A6;
+  --border: #F5F5F7; --divider: rgba(255,255,255,.22); --shadow: #4DA3FF; --accent: #4DA3FF; --on-accent: #0B1420; --accent-soft: color-mix(in srgb, #4DA3FF 12%, #1E1F25);
+  --titlebar: #31333D; --titlebar-text: #F5F5F7;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="windows"][data-mode="cafe"] {
+  --bg: #150E0A; --surface: #2C2019; --sidebar: #2C2019; --subtle: #43301F; --text: #F4EAD5; --muted: #C4B29B;
+  --border: #F4EAD5; --divider: rgba(244,234,213,.22); --shadow: #E2A06B; --accent: #E2A06B; --on-accent: #1D1510; --accent-soft: color-mix(in srgb, #E2A06B 12%, #2C2019);
+  --titlebar: #43301F; --titlebar-text: #F4EAD5;
+  --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
+}
+:root[data-look="windows"][data-mode="ciruela"] {
+  --bg: #171017; --surface: #2C202C; --sidebar: #2C202C; --subtle: #3E2C3E; --text: #F6E9F2; --muted: #C2AEC0;
+  --border: #F6E9F2; --divider: rgba(246,233,242,.22); --shadow: #F2A9BF; --accent: #F2A9BF; --on-accent: #1E161E; --accent-soft: color-mix(in srgb, #F2A9BF 12%, #2C202C);
+  --titlebar: #3E2C3E; --titlebar-text: #F6E9F2;
   --tint-yellow: #4A3F1E; --tint-green: #214330; --tint-pink: #4D2932; --tint-purple: #3A3152; --tint-blue: #1F3A55; --on-tint: #F5F5F7;
 }
 

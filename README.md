@@ -33,16 +33,24 @@ Want a theme menu that remembers the choice? Add `theme-switcher.js` in `<head>`
 
 ![The same app screen in Light, Grafito, Café and Ciruela](assets/example.png)
 
-## Two Mac-style looks
+## Six looks
 
-Want something softer than the classic borders? Add `looks.css` after `themes.css`, and `theme-switcher.js` in `<head>`:
+Want a different shape, not only a different color? Add `looks.css` after `themes.css`, and `theme-switcher.js` in `<head>`:
 
 - **Glass**: see-through panels floating over soft color.
 - **Warm**: cream paper, terracotta and a serif for titles.
+- **Calm**: no lines around anything, bigger letters and a quiet sidebar.
+- **Islands**: round panels floating on a soft gradient.
+- **Sheet**: one page with no boxes. Thin lines and space do the work.
+- **Windows**: old desktop windows, with ink borders, hard shadows and pixel titles.
 
-Both work with every theme and with following the system. Call `CozyThemes.setLook("glass")` (or `"warm"`, or `"classic"` to go back). It remembers the choice.
+They all work with every theme and with following the system. Call `CozyThemes.setLook("glass")` (or `"warm"`, `"calm"`, `"islands"`, `"sheet"`, `"windows"`; `"classic"` goes back). It remembers the choice.
 
 ![Glass and Warm, in light and dark](assets/looks.png)
+
+![Calm, Islands, Sheet and Windows, in light and dark](assets/looks-new.png)
+
+`looks.css` sets the colors, corners, shadows and fonts. The shape of each look (the floating panels, the striped title bars) is a few lines you can copy from `demo.html`. Warm and Windows use free Google fonts if your page loads them, and fonts you already have if not.
 
 | Look | Mode | Background | Card | Text | Accent |
 | --- | --- | --- | --- | --- | --- |
@@ -54,6 +62,22 @@ Both work with every theme and with following the system. Call `CozyThemes.setLo
 | Warm | Grafito | `#1E1A17` | `#2D2723` | `#F6EFE4` | `#E28B66` |
 | Warm | Café | `#1D1510` | `#2C2019` | `#F4EAD5` | `#E2A06B` |
 | Warm | Ciruela | `#1E161E` | `#2C202C` | `#F6E9F2` | `#F2A9BF` |
+| Calm | Light | `#FFFFFF` | `#F4F4F7` | `#1D1D1F` | `#0A6FE8` |
+| Calm | Grafito | `#1C1C1F` | `#2A2A2F` | `#F5F5F7` | `#4DA3FF` |
+| Calm | Café | `#1D1510` | `#2E2119` | `#F4EAD5` | `#E2A06B` |
+| Calm | Ciruela | `#1E161E` | `#2F222F` | `#F6E9F2` | `#F2A9BF` |
+| Islands | Light | `#E4DDF4` | `#FFFFFF` | `#1D1D1F` | `#0A6FE8` |
+| Islands | Grafito | `#2F3A5E` | `#1F2026` | `#F5F5F7` | `#4DA3FF` |
+| Islands | Café | `#4A2F25` | `#271B14` | `#F4EAD5` | `#E2A06B` |
+| Islands | Ciruela | `#573558` | `#2C1F2D` | `#F6E9F2` | `#F2A9BF` |
+| Sheet | Light | `#FFFFFF` | `#FFFFFF` | `#1D1D1F` | `#0A6FE8` |
+| Sheet | Grafito | `#202020` | `#202020` | `#F5F5F7` | `#4DA3FF` |
+| Sheet | Café | `#211813` | `#211813` | `#F4EAD5` | `#E2A06B` |
+| Sheet | Ciruela | `#241A24` | `#241A24` | `#F6E9F2` | `#F2A9BF` |
+| Windows | Light | `#E4DED0` | `#FFFDF9` | `#1D1D1F` | `#A9543B` |
+| Windows | Grafito | `#121317` | `#1E1F25` | `#F5F5F7` | `#4DA3FF` |
+| Windows | Café | `#150E0A` | `#2C2019` | `#F4EAD5` | `#E2A06B` |
+| Windows | Ciruela | `#171017` | `#2C202C` | `#F6E9F2` | `#F2A9BF` |
 
 To keep it fluid, animate only `transform` and `opacity`, and use `--blur` only on things that float. An independent project, not affiliated with Apple.
 
@@ -74,7 +98,7 @@ Every theme passes WCAG contrast: body text is at least 4.5:1 on its backgrounds
 ## What's inside
 
 - `themes.css`: all four themes as CSS variables.
-- `looks.css`: optional. The Glass and Warm looks.
+- `looks.css`: optional. The six looks.
 - `theme-switcher.js`: a small helper, needed for the looks. Sets the attributes and remembers the choice.
 - `demo.html`: a small app screen with a theme switcher.
 - `tools/contrast.py` and `tests/`: the contrast check. Run the tests with `python3 -m unittest discover -s tests`.

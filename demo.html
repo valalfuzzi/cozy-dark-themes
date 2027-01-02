@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cozy dark themes · demo</title>
+<title>Easy on the Eyes · demo</title>
+<!-- Optional: the fonts of Warm and Windows. Without them, both use fonts you already have. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Mono:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="looks.css">
 <script src="theme-switcher.js"></script>
@@ -93,6 +95,51 @@
   :root[data-look] .btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
   .btn { transition: transform .3s var(--ease); }
   :root[data-look] .btn:active { transform: scale(.975); }
+  body { font-size: var(--font-size); }
+  :root[data-look] .card, :root[data-look] .btn { border-width: var(--line); }
+
+  /* calm: no lines, a tinted sidebar */
+  :root[data-look="calm"] aside, :root[data-look="calm"] .titlebar { border-color: transparent; }
+  :root[data-look="calm"] .titlebar { padding-bottom: 0; font-size: 15px; }
+  :root[data-look="calm"] .btn { background: var(--subtle); }
+  :root[data-look="calm"] .btn.primary { background: var(--accent); }
+
+  /* islands: every part is its own floating panel */
+  :root[data-look="islands"] body { padding: 14px; gap: 14px; }
+  :root[data-look="islands"] aside, :root[data-look="islands"] main { background: var(--panel); border: 0; border-radius: 26px; box-shadow: var(--shadow-card); }
+  :root[data-look="islands"] nav a, :root[data-look="islands"] .switcher, :root[data-look="islands"] .switcher button, :root[data-look="islands"] input { border-radius: 99px; }
+  :root[data-look="islands"] .card { background: var(--subtle); border-color: transparent; box-shadow: none; }
+  :root[data-look="islands"] .titlebar { border-color: transparent; padding-bottom: 0; }
+  :root[data-look="islands"] .switcher button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  :root[data-look="islands"] input { background: var(--surface); }
+
+  /* sheet: no boxes, just a page */
+  :root[data-look="sheet"] main { padding: 40px 64px; }
+  :root[data-look="sheet"] h1 { font-size: 40px; }
+  :root[data-look="sheet"] .card { background: none; border: 0; }
+  :root[data-look="sheet"] .titlebar { padding: 8px 0; font-size: 15px; }
+  :root[data-look="sheet"] .body { padding: 16px 0; }
+  :root[data-look="sheet"] .tag { border-radius: 4px; }
+  :root[data-look="sheet"] li { padding: 10px 8px; }
+
+  /* windows: a desk with old windows on it */
+  :root[data-look="windows"] body { background: radial-gradient(var(--divider) 1px, transparent 1.5px) 0 0 / 14px 14px var(--canvas); }
+  :root[data-look="windows"] aside { border: 2px solid var(--border); box-shadow: var(--shadow-card); margin: 16px 0 22px 16px; }
+  :root[data-look="windows"] h1 { font-size: 46px; font-weight: 400; line-height: 1; }
+  :root[data-look="windows"] .titlebar {
+    display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom-width: 2px;
+    background: var(--titlebar); font-family: var(--font-title); font-size: 20px; font-weight: 400; line-height: 1.1;
+  }
+  :root[data-look="windows"] .titlebar::before, :root[data-look="windows"] .titlebar::after {
+    content: ""; flex: 1; height: 11px; opacity: .5;
+    background: repeating-linear-gradient(var(--titlebar-text) 0 1px, transparent 1px 5px);
+  }
+  :root[data-look="windows"] .tag, :root[data-look="windows"] nav a, :root[data-look="windows"] .switcher,
+  :root[data-look="windows"] .switcher button, :root[data-look="windows"] input { border-radius: 0; }
+  :root[data-look="windows"] .switcher { border: 2px solid var(--border); padding: 0; background: var(--surface); }
+  :root[data-look="windows"] .switcher button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  :root[data-look="windows"] .btn.primary { border-color: var(--border); }
+
   .controls { display: flex; gap: 10px; flex-wrap: wrap; }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
@@ -120,6 +167,10 @@
         <button data-look-pick="classic">Classic</button>
         <button data-look-pick="glass">Glass</button>
         <button data-look-pick="warm">Warm</button>
+        <button data-look-pick="calm">Calm</button>
+        <button data-look-pick="islands">Islands</button>
+        <button data-look-pick="sheet">Sheet</button>
+        <button data-look-pick="windows">Windows</button>
       </div>
       <div class="switcher" role="group" aria-label="Theme">
         <button data-pick="system">System</button>
