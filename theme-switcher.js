@@ -9,7 +9,7 @@
    CozyThemes.get()           the current choice
 
    With looks.css:
-   CozyThemes.setLook("glass")    or "warm", or "classic" to go back
+   CozyThemes.setLook("glass")    or "warm", "calm", "islands", "sheet", "windows"; "classic" goes back
    CozyThemes.getLook()           the current look
 
    In "system" mode the dark theme used at night is the last dark one picked.
@@ -17,7 +17,7 @@
 (function () {
   var KEY = "cozy-theme";
   var DARKS = ["grafito", "cafe", "ciruela"];
-  var LOOKS = ["glass", "warm"];
+  var LOOKS = ["glass", "warm", "calm", "islands", "sheet", "windows"];
   var night = matchMedia("(prefers-color-scheme: dark)");
   var root = document.documentElement;
 

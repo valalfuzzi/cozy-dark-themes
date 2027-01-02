@@ -13,6 +13,8 @@ with open(os.path.join(ROOT, "looks.css"), encoding="utf-8") as f:
 BLOCKS = {(m[0], m[1]): contrast._decls(m[2])
           for m in re.findall(r'data-look="(\w+)"\]\[data-mode="(\w+)"\] \{(.*?)\n\}', CSS, re.S)}
 
+LOOKS = ("glass", "warm", "calm", "islands", "sheet", "windows")
+
 
 def over(rgba, back):
     """A translucent color painted on a solid one, as hex."""
@@ -22,8 +24,16 @@ def over(rgba, back):
 
 
 class LooksTest(unittest.TestCase):
-    def test_two_looks_in_four_modes(self):
-        self.assertEqual(set(BLOCKS), {(k, m) for k in ("glass", "warm") for m in contrast.THEMES})
+    def test_every_look_in_four_modes(self):
+        self.assertEqual(set(BLOCKS), {(k, m) for k in LOOKS for m in contrast.THEMES})
+
+    def test_switcher_and_demo_offer_every_look(self):
+        for name in ("theme-switcher.js", "demo.html"):
+            with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+                text = f.read()
+            for look in LOOKS:
+                with self.subTest(file=name, look=look):
+                    self.assertIn('"%s"' % look, text)
 
     def test_text_is_readable(self):
         for key, t in BLOCKS.items():
@@ -34,12 +44,12 @@ class LooksTest(unittest.TestCase):
             with self.subTest(theme=key, pair="button"):
                 self.assertGreaterEqual(contrast.ratio(t["--on-accent"], t["--accent"]), 4.5)
 
-    def test_glass_is_readable_over_every_color_of_its_canvas(self):
+    def test_text_is_readable_over_every_color_of_a_gradient(self):
         for (look, mode), t in BLOCKS.items():
-            if look != "glass":
+            if "--canvas" not in t:
                 continue
             for color in re.findall(r"#[0-9A-F]{6}", t["--canvas"]):
-                for back in (color, over(t["--panel"], color)):
+                for back in (color, over(t["--panel"], color) if "--panel" in t else t["--surface"]):
                     with self.subTest(mode=mode, back=back):
                         self.assertGreaterEqual(contrast.ratio(t["--text"], back), 4.5)
                         self.assertGreaterEqual(contrast.ratio(t["--muted"], back), 3.0)
